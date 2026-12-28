@@ -23,7 +23,12 @@ class Role extends Model implements RoleContract
 {
     protected $table = 'access_roles';
 
-    protected $guarded = [];
+    /** @var list<string> */
+    protected $fillable = [
+        'name',
+        'guard_name',
+        'description',
+    ];
 
     public function getConnectionName(): ?string
     {

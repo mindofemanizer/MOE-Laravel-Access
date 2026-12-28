@@ -22,7 +22,12 @@ class Permission extends Model implements PermissionContract
 {
     protected $table = 'access_permissions';
 
-    protected $guarded = [];
+    /** @var list<string> */
+    protected $fillable = [
+        'name',
+        'guard_name',
+        'description',
+    ];
 
     public function getConnectionName(): ?string
     {
