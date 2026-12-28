@@ -1,0 +1,73 @@
+{
+    "name": "moe/laravel-access",
+    "description": "Role & permission authorization for Laravel (RBAC): roles, permissions, Gate integration, middleware, Blade directives and cached lookups. The MOE-flavoured authorization layer that complements moe/laravel-auth.",
+    "keywords": [
+        "laravel",
+        "rbac",
+        "roles",
+        "permissions",
+        "authorization",
+        "acl",
+        "gate",
+        "middleware",
+        "moe"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "MindOfEmanizer",
+            "homepage": "https://github.com/mindofemanizer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/mindofemanizer/MOE-Laravel-Access/issues",
+        "source": "https://github.com/mindofemanizer/MOE-Laravel-Access"
+    },
+    "require": {
+        "php": "^8.3",
+        "illuminate/auth": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/container": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/contracts": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/database": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/support": "^11.0 || ^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0 || ^10.0 || ^11.0",
+        "pestphp/pest": "^3.0",
+        "larastan/larastan": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Moe\\Access\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Moe\\Access\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Moe\\Access\\AccessServiceProvider"
+            ],
+            "aliases": {
+                "Access": "Moe\\Access\\Facades\\Access"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "test-coverage": "pest --coverage",
+        "analyse": "phpstan analyse"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
